@@ -370,7 +370,8 @@ HunyuanVideo-1.5 is available on Hugging Face Diffusers! You can easily use it w
 import torch
 
 dtype = torch.bfloat16
-device = "cuda:0"
+seed = 42
+prompt = "A paper boat drifting down a quiet stream."
 
 from diffusers import HunyuanVideo15Pipeline
 from diffusers.utils import export_to_video
@@ -379,7 +380,7 @@ pipe = HunyuanVideo15Pipeline.from_pretrained("hunyuanvideo-community/HunyuanVid
 pipe.enable_model_cpu_offload()
 pipe.vae.enable_tiling()
 
-generator = torch.Generator(device=device).manual_seed(seed)
+generator = torch.Generator(device="cpu").manual_seed(seed)
 
 video = pipe(
     prompt=prompt,
@@ -401,7 +402,8 @@ We recommend installing kernels (`pip install kernels`) to access prebuilt atten
 import torch
 
 dtype = torch.bfloat16
-device = "cuda:0"
+seed = 42
+prompt = "A paper boat drifting down a quiet stream."
 
 from diffusers import HunyuanVideo15Pipeline, attention_backend
 from diffusers.utils import export_to_video
@@ -410,7 +412,7 @@ pipe = HunyuanVideo15Pipeline.from_pretrained("hunyuanvideo-community/HunyuanVid
 pipe.enable_model_cpu_offload()
 pipe.vae.enable_tiling()
 
-generator = torch.Generator(device=device).manual_seed(seed)
+generator = torch.Generator(device="cpu").manual_seed(seed)
 
 with attention_backend("_flash_3_hub"): # or `"flash_hub"` if you are not on H100/H800
     video = pipe(
